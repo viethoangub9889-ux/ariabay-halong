@@ -316,8 +316,20 @@ function calc(){
   
   
 }
-function locHtml(u){if(!(u.x&&!u.ni))return '<div class="m" style="color:var(--mute);font-size:13px">Chưa có ảnh chỉ căn cho căn này. Mặt bằng tầng Aria Bay đang được bổ sung.</div>';
- return `<div class="loc"><figure><a href="../img/quy/${u.c.toLowerCase()}.webp" target="_blank" rel="noopener"><img src="../img/quy/${u.c.toLowerCase()}.webp" alt="Chỉ căn ${u.c}"></a><figcaption>Ảnh chỉ căn ${u.c} (quỹ độc quyền SRT). Bấm để phóng to.</figcaption><div class="acts" style="margin-top:8px"><button type="button" class="btn b-gold" data-ci="${u.c}" data-cm="save">📷 Lưu ảnh chỉ căn</button><button type="button" class="btn b-zalo" data-ci="${u.c}" data-cm="zalo">Gửi Zalo cho khách</button></div></figure></div>`}
+const GR=[[5,5,'05'],[6,6,'06'],[7,12,'07'],[14,14,'14'],[15,19,'15'],[21,25,'21'],[26,26,'26'],[27,27,'27'],[28,32,'28'],[33,33,'33'],[34,34,'34'],[35,39,'35']];
+const GT={'05':'5','06':'6','07':'7–12','12A':'12A','14':'14','15':'15–19','21':'21–25','26':'26','27':'27','28':'28–32','33':'33','34':'34','35':'35–39'};
+let LP=null;fetch('../data/label_pos.json').then(r=>r.json()).then(j=>{LP=j;if(cur)try{calc()}catch(e){}}).catch(()=>{});
+function grpOf(f){if(f==='12A')return '12A';const n=+f;const g=GR.find(x=>n>=x[0]&&n<=x[1]);return g?g[2]:null}
+function planHtml(u){const g=grpOf(u.f);if(!g)return '';const a=u.c.split('-')[2],b=LP&&LP[u.t]&&LP[u.t][g]&&LP[u.t][g][a];const img=`../img/mb/${u.t.toLowerCase()}-${g.toLowerCase()}.webp`;
+ const ar=u.t==='M'?1013/1800:1149/1800,Z=3;let zoom='';
+ if(b){const cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;let lx=Math.min(Math.max(cx-0.5/Z,0),1-1/Z),ly=Math.min(Math.max(cy-0.5/Z,0),1-1/Z);
+  zoom=`<div style="position:relative;overflow:hidden;width:100%;aspect-ratio:${1/ar};border-radius:10px;background:#eee"><div style="position:absolute;left:${-lx*Z*100}%;top:${-ly*Z*100}%;width:${Z*100}%;height:${Z*100}%"><img src="${img}" alt="" style="width:100%;height:100%;display:block"><i style="position:absolute;left:${(b[0]-0.004)*100}%;top:${(b[1]-0.006)*100}%;width:${(b[2]+0.008)*100}%;height:${(b[3]+0.012)*100}%;border:3px solid #e0261b;border-radius:6px;box-shadow:0 0 0 4px rgba(224,38,27,.3),0 0 22px rgba(224,38,27,.7)"></i></div><span style="position:absolute;left:8px;top:8px;background:#e0261b;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px">${u.c}</span></div>`}
+ const box=b?`<i style="position:absolute;left:${b[0]*100}%;top:${b[1]*100}%;width:${b[2]*100}%;height:${b[3]*100}%;border:2px solid #e0261b;border-radius:4px;box-shadow:0 0 0 3px rgba(224,38,27,.35);pointer-events:none"></i>`:'';
+ return `<figure>${zoom}<a href="${img}" target="_blank" rel="noopener" style="position:relative;display:block;margin-top:${zoom?'8px':'0'}"><img src="${img}" alt="Mặt bằng tầng ${GT[g]} tòa ${u.t}" loading="lazy" style="display:block;width:100%">${box}</a><figcaption>Mặt bằng tầng ${GT[g]} tòa ${u.t} (CĐT). ${b?'Ảnh trên phóng to vị trí căn '+u.c+' (khung đỏ).':'Tìm nhãn '+u.t+'-'+u.f+'-'+a+' trên mặt bằng.'} Bấm mặt bằng để xem lớn.</figcaption></figure>`}
+function locHtml(u){const pl=planHtml(u);
+ const post=(u.x&&!u.ni)?`<figure><a href="../img/quy/${u.c.toLowerCase()}.webp" target="_blank" rel="noopener"><img src="../img/quy/${u.c.toLowerCase()}.webp" alt="Chỉ căn ${u.c}"></a><figcaption>Ảnh chỉ căn ${u.c} (quỹ độc quyền SRT). Bấm để phóng to.</figcaption><div class="acts" style="margin-top:8px"><button type="button" class="btn b-gold" data-ci="${u.c}" data-cm="save">📷 Lưu ảnh chỉ căn</button><button type="button" class="btn b-zalo" data-ci="${u.c}" data-cm="zalo">Gửi Zalo cho khách</button></div></figure>`:'';
+ if(!pl&&!post)return '<div class="m" style="color:var(--mute);font-size:13px">Chưa có mặt bằng cho tầng này.</div>';
+ return `<div class="loc">${post}${pl}</div>`}
 const VIDS={studio:['Studio','../video/can-mau-studio.mp4','../video/can-mau-studio.jpg','52 giây'],'2pn':['2 phòng ngủ','../video/can-mau-2pn.mp4','../video/can-mau-2pn.jpg','25 giây']};
 const vidKey=k=>k==='2PN'?'2pn':(k==='Studio'||k==='Studio+')?'studio':null;
 async function saveVid(key,btn){const v=VIDS[key];const old=btn.textContent;btn.disabled=true;btn.textContent='Đang tải video…';
