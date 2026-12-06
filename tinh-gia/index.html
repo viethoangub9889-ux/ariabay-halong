@@ -161,10 +161,10 @@ header .me button{border-color:var(--line);color:var(--teal);background:#fff}
 .gacts button{border:1px solid var(--line);background:#fff;color:var(--teal);font-size:12.5px;font-weight:600;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}
 .gacts button.z{background:#0068ff;border-color:#0068ff;color:#fff}
 
-.pcdot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#e0261b;border:3px solid #fff;box-shadow:0 0 10px rgba(224,38,27,.9);animation:pcb 1s ease-in-out infinite}
-.pcdot::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #e0261b;animation:pcr 1.4s ease-out infinite}
-@keyframes pcb{0%,100%{opacity:1}50%{opacity:.25}}
-@keyframes pcr{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.pcdot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#e0261b;border:2px solid #fff;box-shadow:0 0 0 2px #e0261b}
+.pcdot::after{content:"";position:absolute;top:-8px;right:-8px;bottom:-8px;left:-8px;border-radius:50%;border:2px solid #e0261b;animation:pcr 1.6s ease-out infinite}
+@keyframes pcb{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes pcr{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
 .mbbox{animation:pcb 1s ease-in-out infinite}
 </style>
 </head>
