@@ -11,7 +11,7 @@ async function render(u,p,rows,adv){
   const shown=rows;
   const yrs={};let tbg=0;for(const r of rows){if(!r.amt||r.ded)continue;if(r.date){const k=r.date.getFullYear();yrs[k]=(yrs[k]||0)+r.amt}else tbg+=r.amt}
   const yl=Object.keys(yrs).sort().map(k=>['Năm '+k,yrs[k]]);if(tbg)yl.push(['Khi bàn giao / cấp sổ',tbg,1]);
-  const H=360+350+(u.loc?440:0)+150+ (p.ck?1:0)*52+(p.rf?1:0)*52+7*52+40 + 90+shown.length*84+70 +(116+(yl.length+1)*56+62)+235;
+  const H=360+350+(u.loc?440:0)+210+ (p.ck?1:0)*52+(p.rf?1:0)*52+7*52+40 + 90+shown.length*84+70 +(116+(yl.length+1)*56+62)+235;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   // header
@@ -24,8 +24,8 @@ async function render(u,p,rows,adv){
   const save=u.p+u.p/1.1*0.02-p.total;
   if(save>0){x.textAlign='right';x.fillStyle='#f3d7e4';x.font=`600 26px ${FONT}`;x.fillText('Tiết kiệm ≈ '+F.tr(save),W-P,312);x.textAlign='left'}
   let y=360;
-  {const im=await load('../img/hero-skyvilla-pool.webp');if(im){const bh=220,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*0.55,dw,dh);x.restore();
-   x.fillStyle=C.mute;x.font=`400 22px ${FONT}`;x.fillText('Phối cảnh dự án Aria Bay, Bán đảo 3 Halong Marina, Bãi Cháy, Hạ Long.',P,y+bh+30);y+=bh+50;}}
+  {const NT={'Studio':'studio','1PN':'1pn','1PN+1':'1pn','2PN':'2pn'}[u.k];const im=await load(NT?`../img/noithat/${NT}.webp`:'../img/hero-skyvilla-pool.webp');if(im){const bh=NT?280:220,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*(NT?0.5:0.55),dw,dh);x.restore();
+   x.fillStyle=C.mute;x.font=`400 22px ${FONT}`;x.fillText(NT?`Phối cảnh nội thất mẫu căn ${u.k==='1PN+1'?'1PN':u.k} Aria Bay (ảnh minh họa của CĐT).`:'Phối cảnh dự án Aria Bay, Bán đảo 3 Halong Marina, Bãi Cháy, Hạ Long.',P,y+bh+30);y+=bh+50;}}
   // location image
   if(u.loc){const im=await load('../img/chican/'+u.loc[2]+'.webp');if(im){
     const bh=400,iw=im.width,ih=im.height;const s=Math.max(IW/iw,bh/ih);const dw=iw*s,dh=ih*s;
