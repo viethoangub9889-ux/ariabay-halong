@@ -15,6 +15,20 @@ def view_of(c):
     g='12A' if f=='12A' else next((k for lo,hi,k in _GR if f.isdigit() and lo<=int(f)<=hi),None)
     return _VA.get(t,{}).get(g,{}).get(a,'') if g else ''
 
+
+# Chấm đỏ trên phối cảnh (img/pc/aria-ho|vinh.webp): nội suy theo vị trí nhãn căn trên mặt bằng + tầng.
+_LP=json.load(open(os.path.join(ROOT,'data','label_pos.json'),encoding='utf8'))
+_CAL={('ho','M'):(0.88,625,0.31,900,430,770),('ho','S'):(0.66,910,0.15,1140,410,740),('vinh','S'):(0.15,470,0.66,820,225,810),('vinh','M'):(0.34,915,0.86,1340,235,900)}
+_SZ={'vinh':(1919,1073),'ho':(1916,1071)}
+def loc_of(c,v):
+    t,f,a=c.split('-')
+    g='12A' if f=='12A' else next((k for lo,hi,k in _GR if f.isdigit() and lo<=int(f)<=hi),None)
+    bx=_LP.get(t,{}).get(g,{}).get(a) if g else None
+    if not v or not bx: return None
+    im='ho' if v=='Hồ nhạc nước' else 'vinh';pa,A,pb,B,y39,y5=_CAL[(im,t)]
+    x=A+(bx[0]+bx[2]/2-pa)/(pb-pa)*(B-A);fl=13 if f=='12A' else int(f);y=y5-(fl-5)/34*(y5-y39)
+    W,H=_SZ[im];return [round(x/W,4),round(y/H,4),'aria-'+im]
+
 def num(v):
     if v is None or v=='': return None
     if isinstance(v,(int,float)): return float(v)
@@ -47,6 +61,9 @@ def main(path,stamp=None):
                 added.append(c)
     for u in units.values():
         if not u.get('v'): u['v']=view_of(u['c'])
+        if not u.get('loc'):
+            l=loc_of(u['c'],u['v'])
+            if l: u['loc']=l
     db['soldLog']=sorted(set(db.get('soldLog',[])+sold))
     db['units']=sorted(units.values(),key=lambda u:u['c'])
     if stamp: db['updated']=stamp
