@@ -6,6 +6,27 @@ import json,sys,os,re,openpyxl
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA=os.path.join(ROOT,'data','units.json')
 KIND={'STU':'Studio','STUDIO':'Studio','1PN':'1PN','1PN+1':'1PN+1','1PN+':'1PN+1','2PN':'2PN','3PN':'3PN'}
+
+# View theo mặt căn, anh Hoàng chốt 06/12/2026 (chỉ tòa M tầng 5–14, đã có mặt bằng CĐT).
+_HO,_VINH='Hồ nhạc nước','Đảo Rều – Vịnh'
+def view_of(c):
+    t,f,a=c.split('-')
+    if t!='M': return ''
+    fl=13 if f=='12A' else (int(f) if f.isdigit() else 99)
+    if fl<5 or fl>14: return ''
+    n=int(a[:-1]) if a.endswith('A') else int(a)
+    if a=='12A' or 10<=n<=15: return _VINH
+    if a in ('01','02','03','03A','05'): return _VINH
+    if 6<=n<=9: return _HO
+    top_hi=41 if fl<=12 else 37
+    if 16<=n<=20: return _HO
+    if fl<=12:
+        if 21<=n<=27: return _VINH
+        if 28<=n<=top_hi: return _HO
+    else:
+        if 21<=n<=25: return _VINH
+        if 26<=n<=top_hi: return _HO
+    return ''
 def num(v):
     if v is None or v=='': return None
     if isinstance(v,(int,float)): return float(v)
@@ -34,8 +55,10 @@ def main(path,stamp=None):
             if c in units:
                 if units[c]['p']!=p: pchg.append((c,units[c]['p'],p))
             elif c not in db.get('soldLog',[]):
-                units[c]={'c':c,'t':c[0],'f':c.split('-')[1],'k':k,'a':round(a,2) if a else None,'p':p,'v':''}
+                units[c]={'c':c,'t':c[0],'f':c.split('-')[1],'k':k,'a':round(a,2) if a else None,'p':p,'v':view_of(c)}
                 added.append(c)
+    for u in units.values():
+        if not u.get('v'): u['v']=view_of(u['c'])
     db['soldLog']=sorted(set(db.get('soldLog',[])+sold))
     db['units']=sorted(units.values(),key=lambda u:u['c'])
     if stamp: db['updated']=stamp
