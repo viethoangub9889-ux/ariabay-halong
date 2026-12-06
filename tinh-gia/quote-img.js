@@ -24,7 +24,7 @@ async function render(u,p,rows,adv){
   const save=u.p+u.p/1.1*0.02-p.total;
   if(save>0){x.textAlign='right';x.fillStyle='#f3d7e4';x.font=`600 26px ${FONT}`;x.fillText('Tiết kiệm ≈ '+F.tr(save),W-P,312);x.textAlign='left'}
   let y=360;
-  {const im=await load('../img/hero-skyvilla-pool.webp');if(im){const bh=300,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*0.55,dw,dh);x.restore();
+  {const im=await load('../img/hero-skyvilla-pool.webp');if(im){const bh=220,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*0.55,dw,dh);x.restore();
    x.fillStyle=C.mute;x.font=`400 22px ${FONT}`;x.fillText('Phối cảnh dự án Aria Bay, Bán đảo 3 Halong Marina, Bãi Cháy, Hạ Long.',P,y+bh+30);y+=bh+50;}}
   // location image
   if(u.loc){const im=await load('../img/chican/'+u.loc[2]+'.webp');if(im){
@@ -48,7 +48,7 @@ async function render(u,p,rows,adv){
   row('Thuế VAT 10%',F.vnd(p.vat));
   row('Kinh phí bảo trì 2%',F.vnd(p.kpbt));
   row('Tổng giá trị hợp đồng',F.vnd(p.total)+' đ',null,true);
-  y+=40;
+  y+=12;
   // schedule
   card(90+shown.length*84+40);
   y+=58;x.fillStyle=C.ink;x.font=`700 32px ${FONT}`;x.fillText('Lịch thanh toán',P+24,y);y+=30;
@@ -78,8 +78,9 @@ async function render(u,p,rows,adv){
   x.fillStyle=C.goldl;x.font=`600 24px ${FONT}`;x.fillText('CHUYÊN VIÊN TƯ VẤN',ax,y+66);
   x.fillStyle='#fff';x.font=`500 44px ${SERIF}`;x.fillText(adv.name,ax,y+120);
   x.fillStyle='#fff';x.font=`700 34px ${FONT}`;x.fillText('☎ '+F.phone(adv.phone)+'  ·  Zalo',ax,y+170);
-  x.fillStyle='#bfaebb';x.font=`400 19px ${FONT}`;wrap(x,'Phiếu tạm tính theo chính sách bán hàng hiện hành của CĐT, mang tính tham khảo; giá trị chính thức theo HĐMB.',IW).forEach((t,i,a)=>x.fillText(t,P,H-26-(a.length-1-i)*26));
-  return cv;
+  x.fillStyle='#bfaebb';x.font=`400 19px ${FONT}`;wrap(x,'Phiếu tạm tính theo chính sách bán hàng hiện hành của CĐT, mang tính tham khảo; giá trị chính thức theo HĐMB.',IW).forEach((t,i,a)=>x.fillText(t,P,y+236+i*26));
+  const FH=y+236+26*2+16;const out=document.createElement('canvas');out.width=W;out.height=Math.min(FH,H);out.getContext('2d').drawImage(cv,0,0);
+  return out;
 }
 async function save(u,p,rows,adv,toast,msg){
   const cv=await render(u,p,rows,adv);
