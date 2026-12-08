@@ -267,12 +267,12 @@ function kpis(){const min=k=>Math.min(...U.filter(u=>u.k===k).map(u=>u.p));
   $('#kpis').innerHTML=`<div><b>${U.length}</b><span>căn còn bán</span></div><div><b>${F.ty(min('Studio'))}</b><span>Studio rẻ nhất</span></div><div><b>${F.ty(min('2PN'))}</b><span>2PN rẻ nhất</span></div><div><b>${DB.updated.split('-').reverse().join('/')}</b><span>cập nhật bảng hàng</span></div>`}
 function chips(el,key,opts){el.innerHTML=opts.map(([v,l])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${st[key]===v}">${l}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st[key]=b.dataset.v;st.n=60;filters();renderList()}}
-function cnt(o){return U.filter(u=>(!st.x||(st.x==='2'?u.y:u.x))&&(!o.k||u.k===o.k)&&(!o.t||u.t===o.t)&&(!o.v||u.v===o.v)).length}
-function fsum(){const a=[st.x==='1'?'★ Độc quyền SRT':st.x==='2'?'◆ Độc quyền THT':'',st.k,st.t?'Tòa '+st.t:'',st.v].filter(Boolean);$('#fsum').textContent=a.length?a.join(' · '):'Tất cả căn';$('#ftog').classList.toggle('on',a.length>0)}
+function cnt(o){return U.filter(u=>(!st.x||(st.x==='2'?u.y:st.x==='3'?u.g:u.x))&&(!o.k||u.k===o.k)&&(!o.t||u.t===o.t)&&(!o.v||u.v===o.v)).length}
+function fsum(){const a=[st.x==='1'?'★ Độc quyền SRT':st.x==='2'?'◆ Độc quyền THT':st.x==='3'?'✦ Giỏ đặc biệt':'',st.k,st.t?'Tòa '+st.t:'',st.v].filter(Boolean);$('#fsum').textContent=a.length?a.join(' · '):'Tất cả căn';$('#ftog').classList.toggle('on',a.length>0)}
 $('#ftog').onclick=()=>{const w=$('#fWrap'),o=w.hidden;w.hidden=!o;$('#ftog').setAttribute('aria-expanded',o);try{localStorage.setItem('pb_fopen',o?'1':'')}catch(e){}};
 try{if(localStorage.getItem('pb_fopen')){$('#fWrap').hidden=false;$('#ftog').setAttribute('aria-expanded','true')}}catch(e){}
 function filters(){setTimeout(fsum,0);
-  if(U.some(u=>u.x||u.y)){$('#fX').hidden=false;const o=[['','Toàn bộ giỏ hàng']];const nx=U.filter(u=>u.x).length,ny=U.filter(u=>u.y).length;if(nx)o.push(['1','★ Độc quyền SRT · '+nx]);if(ny)o.push(['2','◆ Độc quyền THT · '+ny]);chips($('#fX'),'x',o)}
+  if(U.some(u=>u.x||u.y||u.g)){$('#fX').hidden=false;const o=[['','Toàn bộ giỏ hàng']];const nx=U.filter(u=>u.x).length,ny=U.filter(u=>u.y).length;if(nx)o.push(['1','★ Độc quyền SRT · '+nx]);if(ny)o.push(['2','◆ Độc quyền THT · '+ny]);const ng=U.filter(u=>u.g).length;if(ng)o.push(['3','✦ Giỏ đặc biệt · '+ng]);chips($('#fX'),'x',o)}
   const c=(over)=>cnt(Object.assign({k:st.k,t:st.t,v:st.v},over));
   chips($('#fKind'),'k',[['','Tất cả loại · '+c({k:''})],...KINDS.map(k=>[k,k+' · '+c({k})])]);
   chips($('#fTower'),'t',[['','Cả 2 tòa · '+c({t:''})],['S','Tòa S · '+c({t:'S'})],['M','Tòa M · '+c({t:'M'})]]);
@@ -281,12 +281,12 @@ function filters(){setTimeout(fsum,0);
   document.querySelectorAll('.chip').forEach(b=>{if(/ · 0$/.test(b.textContent))b.classList.add('zero')});
 }
 function filtered(){const q=st.q.toUpperCase().replace(/\s/g,'');
-  let r=U.filter(u=>(!st.x||(st.x==='2'?u.y:u.x))&&(!st.k||u.k===st.k)&&(!st.t||u.t===st.t)&&(!st.v||u.v===st.v)&&(!q||u.c.includes(q)));
+  let r=U.filter(u=>(!st.x||(st.x==='2'?u.y:st.x==='3'?u.g:u.x))&&(!st.k||u.k===st.k)&&(!st.t||u.t===st.t)&&(!st.v||u.v===st.v)&&(!q||u.c.includes(q)));
   const s=st.sort,d=s[0]==='-'?-1:1,k=s.replace('-','');
   return r.sort((a,b)=>k==='c'?a.c.localeCompare(b.c,undefined,{numeric:true}):(a[k]-b[k])*d)}
-function cheap(){const pool=U.filter(u=>(!st.t||u.t===st.t)&&(!st.v||u.v===st.v));
+function cheap(){const pool=U.filter(u=>(!st.x||(st.x==='2'?u.y:st.x==='3'?u.g:u.x))&&(!st.t||u.t===st.t)&&(!st.v||u.v===st.v));
   $('#cheap').innerHTML=KINDS.map(k=>{const x=pool.filter(u=>u.k===k).sort((a,b)=>a.p-b.p)[0];return x?`<button type="button" data-c="${x.c}"><small>${k} rẻ nhất${st.v?' · '+st.v:''}</small><b>${x.c}</b><span class="p">${F.ty(x.p)}</span></button>`:''}).join('')}
-function card(u){return `<button type="button" class="u" data-c="${u.c}"><div class="h"><span class="c">${u.c}${u.x?' <span class="tag" style="background:#c8a66a;color:#fff">★ Độc quyền SRT</span>':''}${u.y?' <span class="tag" style="background:#2f6f8f;color:#fff">◆ Độc quyền THT</span>':''}${u.ca?' <span class="tag" style="background:#fff3cd;color:#8a5a00">Check admin</span>':''}</span><span class="p">${F.ty(u.p)}</span></div><div class="m">${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m²</div><div>${vtag(u.v)}</div></button>`}
+function card(u){return `<button type="button" class="u" data-c="${u.c}"><div class="h"><span class="c">${u.c}${u.x?' <span class="tag" style="background:#c8a66a;color:#fff">★ Độc quyền SRT</span>':''}${u.g?' <span class="tag" style="background:#fde8e4;color:#b3261e;border:1px solid #f3b8ae">✦ Giỏ đặc biệt</span>':''}${u.y?' <span class="tag" style="background:#2f6f8f;color:#fff">◆ Độc quyền THT</span>':''}${u.ca?' <span class="tag" style="background:#fff3cd;color:#8a5a00">Check admin</span>':''}</span><span class="p">${F.ty(u.p)}</span></div><div class="m">${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m²</div><div>${vtag(u.v)}</div></button>`}
 function emptyMsg(){const k=st.k||'căn',v=st.v;return `<div class="empty">Hiện không còn ${k}${v?' view '+v:''}${st.t?' ở tòa '+st.t:''} trong giỏ hàng.<br>Bấm các nút có số lượng để chọn tổ hợp khác.</div>`}
 function renderList(){const r=filtered();$('#count').textContent=`Đang hiển thị ${Math.min(st.n,r.length)} / ${r.length} căn`;
   $('#list').innerHTML=r.slice(0,st.n).map(card).join('')||emptyMsg();$('#more').hidden=r.length<=st.n;cheap()}
@@ -332,7 +332,7 @@ function calc(){
   const years={};const D=d0();rows.forEach(r=>{if(!r.amt)return;let y;if(r.date){y=Math.floor((r.date-D)/(365.25*864e5))+1}else y='bg';years[y]=(years[y]||0)+r.amt});
   const yk=Object.keys(years).filter(k=>k!=='bg').sort((a,b)=>a-b);const ymax=Math.max(...Object.values(years));
   $('#calc').innerHTML=`
-  <div class="unit-hd"><div><div class="c">${u.c}</div><div class="m">${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m² thông thủy</div><div style="margin-top:6px">${vtag(u.v)}${u.x?' <span class="tag" style="background:#c8a66a;color:#fff">★ Độc quyền SRT</span>':''}${u.y?' <span class="tag" style="background:#2f6f8f;color:#fff">◆ Độc quyền THT</span>':''}</div>${u.h||u.vt?`<div class="m" style="margin-top:6px">${u.h?'Hướng ban công: '+u.h:''}${u.h&&u.vt?' · ':''}${u.vt?'View: '+u.vt:''}</div>`:''}${u.ca?'<div class="m" style="margin-top:6px;color:#f3d48a">⚠ Căn cần check admin trước khi chốt'+(u.nb?' (đang ghi bán nội bộ)':'')+'</div>':''}</div>
+  <div class="unit-hd"><div><div class="c">${u.c}</div><div class="m">${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m² thông thủy</div><div style="margin-top:6px">${vtag(u.v)}${u.x?' <span class="tag" style="background:#c8a66a;color:#fff">★ Độc quyền SRT</span>':''}${u.g?' <span class="tag" style="background:#fde8e4;color:#b3261e;border:1px solid #f3b8ae">✦ Giỏ đặc biệt</span>':''}${u.y?' <span class="tag" style="background:#2f6f8f;color:#fff">◆ Độc quyền THT</span>':''}</div>${u.h||u.vt?`<div class="m" style="margin-top:6px">${u.h?'Hướng ban công: '+u.h:''}${u.h&&u.vt?' · ':''}${u.vt?'View: '+u.vt:''}</div>`:''}${u.ca?'<div class="m" style="margin-top:6px;color:#f3d48a">⚠ Căn cần check admin trước khi chốt'+(u.nb?' (đang ghi bán nội bộ)':'')+'</div>':''}</div>
    <div class="p">${F.vnd(u.p)} đ<small>Giá niêm yết đã gồm VAT</small></div></div>
   <div class="meths">${all.map(x=>`<button type="button" class="meth" data-m="${x.m.id}" aria-pressed="${x.m.id===mid}"><div class="n">${x.m.short}${x.total===bestT?'<span class="best">Rẻ nhất</span>':''}</div><div class="ck">${x.m.ck?'CK '+Math.round(x.m.ck*100)+'% + CS đặc biệt':'CS đặc biệt'}${ref?' + ghép đôi 2%':''}</div><div class="t">${F.ty(x.total)}</div><div class="s">${base-x.total>0?'Tiết kiệm ≈ '+F.tr(base-x.total):'&nbsp;'}</div></button>`).join('')}</div>
   <div class="two">
@@ -370,7 +370,7 @@ const GR=[[5,5,'05'],[6,6,'06'],[7,12,'07'],[14,14,'14'],[15,19,'15'],[21,25,'21
 const GT={'05':'5','06':'6','07':'7–12','12A':'12A','14':'14','15':'15–19','21':'21–25','26':'26','27':'27','28':'28–32','33':'33','34':'34','35':'35–39'};
 let LP=null;fetch('../data/label_pos.json').then(r=>r.json()).then(j=>{LP=j;if(cur)try{calc()}catch(e){}}).catch(()=>{});
 function grpOf(f){if(f==='12A')return '12A';const n=+f;const g=GR.find(x=>n>=x[0]&&n<=x[1]);return g?g[2]:null}
-function planHtml(u){const g=grpOf(u.f);if(!g)return '';const a=u.c.split('-')[2],b=LP&&LP[u.t]&&LP[u.t][g]&&LP[u.t][g][a];const img=`../img/mb/${u.t.toLowerCase()}-${g.toLowerCase()}.webp`;
+function planHtml(u){const g=grpOf(u.f);if(!g)return '';const a=u.c.split('-')[2],b=LP&&LP[u.t]&&LP[u.t][g]&&(LP[u.t][g][a]||LP[u.t][g][a.replace(/^0/,'')]);const img=`../img/mb/${u.t.toLowerCase()}-${g.toLowerCase()}.webp`;
  const ar=u.t==="M"?2081/3700:3544/5552,Z=3;let zoom='';
  if(b){const cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;let lx=Math.min(Math.max(cx-0.5/Z,0),1-1/Z),ly=Math.min(Math.max(cy-0.5/Z,0),1-1/Z);
   zoom=`<div style="position:relative;overflow:hidden;width:100%;aspect-ratio:${1/ar};border-radius:10px;background:#eee"><div style="position:absolute;left:${-lx*Z*100}%;top:${-ly*Z*100}%;width:${Z*100}%;height:${Z*100}%"><img src="${img}" alt="" style="width:100%;height:100%;display:block"><i class="mbbox" style="position:absolute;left:${(b[0]-0.004)*100}%;top:${(b[1]-0.006)*100}%;width:${(b[2]+0.008)*100}%;height:${(b[3]+0.012)*100}%;border:3px solid #e0261b;border-radius:6px;box-shadow:0 0 0 4px rgba(224,38,27,.3),0 0 22px rgba(224,38,27,.7)"></i></div><span style="position:absolute;left:8px;top:8px;background:#e0261b;color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px">${u.c}</span></div>`}

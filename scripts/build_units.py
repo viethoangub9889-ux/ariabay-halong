@@ -23,7 +23,7 @@ _SZ={'vinh':(1919,1073),'ho':(1916,1071)}
 def loc_of(c,v):
     t,f,a=c.split('-')
     g='12A' if f=='12A' else next((k for lo,hi,k in _GR if f.isdigit() and lo<=int(f)<=hi),None)
-    bx=_LP.get(t,{}).get(g,{}).get(a) if g else None
+    bx=(_LP.get(t,{}).get(g,{}).get(a) or _LP.get(t,{}).get(g,{}).get(a.lstrip('0'))) if g else None
     if not v or not bx: return None
     im='ho' if v=='Hồ nhạc nước' else 'vinh';pa,A,pb,B,y39,y5=_CAL[(im,t)]
     x=A+(bx[0]+bx[2]/2-pa)/(pb-pa)*(B-A);fl=13 if f=='12A' else int(f);y=y5-(fl-5)/34*(y5-y39)
@@ -58,6 +58,24 @@ def main(path,stamp=None):
                 if units[c]['p']!=p: pchg.append((c,units[c]['p'],p))
             elif c not in db.get('soldLog',[]):
                 units[c]={'c':c,'t':c[0],'f':c.split('-')[1],'k':k,'a':round(a,2) if a else None,'p':p,'v':view_of(c)}
+                added.append(c)
+    # Giỏ đặc biệt (anh Hoàng 08/12/2026): tính giá giống giỏ thường, gắn nhãn 'Giỏ đặc biệt'. Cột: A mã, B loại, C DT thông thủy, E giá gồm VAT, F đại lý.
+    if 'GIỎ ĐẶC BIỆT' in wb.sheetnames:
+        for r in wb['GIỎ ĐẶC BIỆT'].iter_rows(min_row=2,values_only=True):
+            if not r or not r[0]: continue
+            c=str(r[0]).strip().upper()
+            if not re.match(r'^[MS]-\w+-\w+$',c): continue
+            if len(r)>5 and r[5] not in (None,'') and str(r[5]).strip():
+                if c in units: sold.append(c); del units[c]
+                continue
+            p=num(r[4]); a=num(r[2])
+            if not p: continue
+            p=int(round(p)); k=KIND.get(str(r[1]).strip().upper().replace(' ',''),str(r[1]).strip())
+            if c in units:
+                units[c]['g']=1
+                if units[c]['p']!=p: pchg.append((c,units[c]['p'],p))
+            else:
+                units[c]={'c':c,'t':c[0],'f':c.split('-')[1],'k':k,'a':round(a,2) if a else None,'p':p,'v':view_of(c),'g':1}
                 added.append(c)
     for u in units.values():
         if not u.get('v'): u['v']=view_of(u['c'])
