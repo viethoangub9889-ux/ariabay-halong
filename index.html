@@ -167,6 +167,16 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
 
 .hmap{display:block;margin-top:22px;border-radius:18px;overflow:hidden;line-height:0}.hmap img{width:100%;height:auto;display:block}
 .hlb{position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:rgba(10,10,12,.96);display:none}.hlb.on{display:block}.hlb .sc{position:absolute;top:0;right:0;bottom:0;left:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center}.hlb .sc img{height:min(100dvh,1449px);width:auto;max-width:none;flex:none;display:block;margin:auto}.hlb .x{width:auto;height:auto;position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:2;border:0;border-radius:999px;background:#fff;color:#111;font:600 15px/1 system-ui,sans-serif;padding:12px 18px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.4)}.hlb .tip{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font:13px system-ui,sans-serif;padding:8px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+
+.ttime{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.ttime div,.pol div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ttime b,.pol b{display:block;font-size:26px;color:var(--plum);font-weight:700;line-height:1.1}.ttime span,.pol span{font-size:14px;color:var(--mute)}
+.chip2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip2 span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px}
+.pol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.hsc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;padding-bottom:8px}
+.hsc a{flex:0 0 min(86%,720px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none}
+.hsc img{width:100%;height:auto;display:block}.hsc span{display:block;padding:8px 12px;font-size:14px;font-weight:600}
+@media(max-width:720px){.ttime{grid-template-columns:1fr 1fr}.pol{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -238,6 +248,9 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
         <div><span>Quy mô</span><b>2 tháp × 40 tầng, 2 tầng hầm, 3 tầng khối đế, ~2.300 căn</b></div>
         <div><span>Diện tích khu đất</span><b>Gần 2,2 ha</b></div>
         <div><span>Thang máy</span><b>16 thang</b></div>
+        <div><span>Sản phẩm</span><b>Studio (~65%), 1PN, 1PN+1, 2PN, 3PN, Sky Villa, Penthouse; 72 shophouse</b></div>
+        <div><span>Mật độ xây dựng</span><b>50%</b></div>
+        <div><span>Pháp lý</span><b>Sở hữu lâu dài, đất thương mại dịch vụ</b></div>
         <div><span>Hướng nhìn</span><b>3 mặt hướng biển, 100% căn nhìn vịnh, hồ hoặc phố</b></div>
         <div><span>Bàn giao</span><b>Dự kiến 2028</b></div>
       </div>
@@ -251,6 +264,8 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
     <p class="lead">Toàn cảnh KĐT Halong Marina: Aria Bay, Prima Bay, hồ nhạc nước Halo Bay Show, bến du thuyền, InterContinental, Lotte Mart, trường quốc tế SIS và các dự án lân cận.</p></div>
     <a class="hmap rv" href="img/map-halong-marina.webp"><img src="img/map-halong-marina.webp" width="2576" height="1449" alt="Bản đồ phối cảnh Khu đô thị vịnh biển Halong Marina với vị trí Aria Bay, Prima Bay và các tiện ích" loading="lazy"></a>
     <p class="note">Chạm vào ảnh để xem phóng to, bấm Đóng để quay lại. Phối cảnh minh họa Halong Marina.</p>
+    <div class="ttime rv"><div><b>5'</b><span>Bãi biển Halong Marina</span></div><div><b>10'</b><span>Bãi Cháy · Sun World</span></div><div><b>10'</b><span>Cầu Bãi Cháy · Vincom</span></div><div><b>15'</b><span>Trung tâm hành chính Hòn Gai</span></div></div>
+    <div class="rv" style="margin-top:22px"><h3 style="font-size:19px">Tổ hợp Marina Bayfront District</h3><div class="chip2"><span>Marina Terrace</span><span>Soul Boutique Hotel</span><span>Sailing Beach Club</span><span>Retail Pods</span><span>24 shophouse phố đi bộ</span><span>Nhà hàng Hồng Hạnh</span><span>Cầu biểu tượng</span></div></div>
   </div>
 </section>
 
@@ -259,7 +274,7 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
   <div class="wrap">
     <div class="kick rv">Tháp đôi biểu tượng</div>
     <h2 class="rv">Sol &amp; Mi, hai giai điệu bên vịnh</h2>
-    <p class="lead rv">Nhìn từ phía vịnh: Mi là tháp bên trái, Sol là tháp bên phải. Cả hai tháp đều giật cấp để mở thêm tầm nhìn.</p>
+    <p class="lead rv">Nhìn từ phía vịnh: Sol là tháp bên trái, Mi là tháp bên phải. Cả hai tháp đều giật cấp để mở thêm tầm nhìn.</p>
     <div class="towers">
       <div class="card rv"><div class="ph"><img src="img/3pn-sunset.webp" alt="Phối cảnh căn hộ nhìn thẳng ra vịnh" loading="lazy"></div><div class="tx"><span class="badge">TÒA S · SOL</span><h3>Sát vịnh biển</h3><p>Tháp phía Đông, nằm sát mép vịnh, nhiều căn nhìn thẳng ra vịnh Hạ Long.</p></div></div>
       <div class="card rv"><div class="ph"><img src="img/skyvilla.webp" alt="Phối cảnh Sky Villa nhìn ra vịnh" loading="lazy"></div><div class="tx"><span class="badge">TÒA M · MI</span><h3>Có Sky Villa hồ bơi riêng</h3><p>Tháp phía Tây, cạnh Soul Boutique Hotel. Có các căn Sky Villa với bể bơi vô cực hướng vịnh.</p></div></div>
@@ -305,6 +320,16 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
   </div>
 </section>
 
+<section class="band" id="matbang">
+  <div class="wrap">
+    <div class="kick rv">Mặt bằng tầng</div>
+    <h2 class="rv">Mặt bằng điển hình hai tòa</h2>
+    <p class="lead rv">Mặt bằng của chủ đầu tư theo từng nhóm tầng. Vuốt ngang để xem, chạm ảnh để phóng to.</p>
+    <h3 class="rv" style="margin-top:20px;font-size:19px">Tòa S · Sol</h3><div class="hsc rv" id="mbS"></div>
+    <h3 class="rv" style="margin-top:22px;font-size:19px">Tòa M · Mi</h3><div class="hsc rv" id="mbM"></div>
+  </div>
+</section>
+
 <section class="band" id="v360">
   <div class="wrap">
     <div class="kick rv">Tham quan trực tuyến</div>
@@ -318,7 +343,15 @@ html.xmas #xmMusic{display:flex}#xmMusic.on{background:rgba(160,30,35,.9)}
   <div class="wrap">
     <div class="kick rv">Chính sách bán hàng</div>
     <h2 class="rv">Thanh toán linh hoạt</h2>
-    <div class="policy rv"><b>Chính sách mới nhất đang được cập nhật.</b><p class="lead" style="margin-top:6px">Nhắn Zalo để nhận chính sách bán hàng hiện hành, các mức chiết khấu và phiếu tính giá cho căn anh/chị quan tâm.</p><div class="cta"><a class="btn pri js-zalo" href="https://zalo.me/0829980198">Nhận chính sách qua Zalo</a></div></div>
+    <div class="pol rv">
+      <div><b>16%</b><span>Thanh toán sớm 95%</span></div>
+      <div><b>10%</b><span>Thanh toán sớm 50%</span></div>
+      <div><b>4%</b><span>Thanh toán theo tiến độ, giãn ~27 tháng</span></div>
+      <div><b>70%</b><span>Vay ngân hàng, hỗ trợ lãi suất 0% trên 65% giá trị căn trong 30 tháng</span></div>
+      <div><b>2%</b><span>Chính sách ghép đôi</span></div>
+      <div><b>2 năm</b><span>Miễn phí phí quản lý</span></div>
+    </div>
+    <div class="policy rv"><b>Kèm chính sách đặc biệt theo loại căn.</b><p class="lead" style="margin-top:6px">Chính sách có thể thay đổi theo từng thời điểm, giá trị chính thức theo HĐMB. Nhắn Zalo để nhận phiếu tính giá chi tiết theo từng phương án thanh toán cho căn anh/chị quan tâm.</p><div class="cta"><a class="btn pri js-zalo" href="https://zalo.me/0829980198">Nhận phiếu tính giá qua Zalo</a></div></div>
   </div>
 </section>
 
@@ -427,5 +460,6 @@ function snow(){if(!S||!document.documentElement.classList.contains("xmas"))retu
 snow();addEventListener("resize",snow);document.fonts&&document.fonts.ready.then(snow)}</script>
 <div class="hlb" id="hlb" role="dialog" aria-label="Bản đồ Halong Marina"><div class="sc"><img alt="Bản đồ Halong Marina phóng to"></div><button class="x" type="button">✕ Đóng</button><div class="tip">Vuốt ngang để xem toàn bộ bản đồ</div></div>
 <script>{const L=document.getElementById("hlb"),I=L.querySelector("img"),S=L.querySelector(".sc");let open=false;const close=()=>{if(!open)return;open=false;L.classList.remove("on");document.body.style.overflow=""};document.querySelectorAll(".hmap").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();I.src=a.getAttribute("href");L.classList.add("on");document.body.style.overflow="hidden";open=true;history.pushState({hlb:1},"");const c=()=>{S.scrollLeft=(S.scrollWidth-S.clientWidth)/2};I.complete?c():I.onload=c}));L.querySelector(".x").onclick=()=>{if(open)history.back()};addEventListener("popstate",close);addEventListener("keydown",e=>{if(e.key==="Escape"&&open)history.back()})}</script>
+<script>(()=>{const G=[['05','5'],['06','6'],['07','7–12'],['12A','12A'],['14','14'],['15','15–19'],['21','21–25'],['26','26'],['27','27'],['28','28–32'],['33','33'],['34','34'],['35','35–39']];for(const t of ['S','M']){const el=document.getElementById('mb'+t);if(el)el.innerHTML=G.map(([g,n])=>`<a target="_blank" rel="noopener" href="img/mb/${t.toLowerCase()}-${g.toLowerCase()}.webp"><img src="img/mb/${t.toLowerCase()}-${g.toLowerCase()}.webp" alt="Mặt bằng tòa ${t} tầng ${n}" loading="lazy"><span>Tầng ${n}</span></a>`).join('')}})()</script>
 </body>
 </html>
