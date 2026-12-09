@@ -166,6 +166,15 @@ header .me button{border-color:var(--line);color:var(--teal);background:#fff}
 @keyframes pcb{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes pcr{from{transform:scale(.5);opacity:1}to{transform:scale(1.6);opacity:0}}
 .mbbox{animation:pcb 1s ease-in-out infinite}
+
+.ifo h2{font-size:19px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 6px}
+.kp div,.tt div{background:#faf6f2;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kp b{display:block;font-size:18px;color:var(--teal)}.kp span,.tt span{font-size:12.5px;color:var(--mute)}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tt b{display:block;font-size:20px;color:var(--teal)}
+.il{margin:8px 0 0;padding-left:18px;font-size:14.5px;line-height:1.55}.il li{margin:3px 0}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips2 span{background:#faf6f2;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13.5px}
+.lt{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}.lt th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}.lt td{padding:8px 4px;border-bottom:1px solid var(--line)}.lt td:last-child,.lt th:last-child{text-align:right}
 </style>
 </head>
 <body>
@@ -223,6 +232,30 @@ header .me button{border-color:var(--line);color:var(--teal);background:#fff}
     <div id="calc"><div class="empty">Nhập mã căn ở trên, hoặc bấm vào một căn trong tab Bảng hàng.</div></div>
   </section>
   <section id="tab-tq" hidden>
+    <div class="panel ifo"><h2>Aria Bay · Bán đảo 3 Halong Marina</h2>
+      <div class="kp"><div><b>1,96 ha</b><span>diện tích đất</span></div><div><b>2 tòa · 40 tầng</b><span>Sol (S) &amp; Mi (M) + 2 hầm</span></div><div><b>2.314</b><span>căn hộ + 8 Sky Villa + 72 shophouse</span></div><div><b id="arng">–</b><span>diện tích thông thủy căn hộ</span></div></div>
+      <ul class="il">
+        <li><b>Chủ đầu tư:</b> BIM Land (BIM Group). Đơn vị phân phối: SRT Đông Bắc.</li>
+        <li><b>Pháp lý:</b> sở hữu lâu dài, đất thương mại dịch vụ.</li>
+        <li><b>Mật độ xây dựng:</b> 50%. Thiết kế giật cấp như phím đàn piano, 2 tòa Sol và Mi.</li>
+        <li><b>Cơ cấu:</b> Studio (~65%), 1PN, 1PN+1, 2PN, 3PN, Sky Villa, Penthouse.</li>
+      </ul></div>
+    <div class="panel sec ifo"><h2>Vị trí "hàng ghế đầu"</h2>
+      <div style="font-size:14px;color:var(--mute);margin:4px 0 8px">Mặt vịnh Hạ Long phía trước, bãi biển và hồ nhạc nước Halong Marina, thành phố phía sau.</div>
+      <div class="tt"><div><b>5'</b><span>Bãi biển Halong Marina</span></div><div><b>10'</b><span>Bãi Cháy · Sun World</span></div><div><b>10'</b><span>Cầu Bãi Cháy · Vincom</span></div><div><b>15'</b><span>Trung tâm hành chính Hòn Gai</span></div></div></div>
+    <div class="panel sec ifo"><h2>Chính sách sở hữu</h2>
+      <ul class="il">
+        <li><b>Thanh toán sớm 95%:</b> chiết khấu 16%.</li>
+        <li><b>Thanh toán sớm 50%:</b> chiết khấu 10%.</li>
+        <li><b>Thanh toán theo tiến độ:</b> chiết khấu 4%, giãn khoảng 27 tháng.</li>
+        <li><b>Vay ngân hàng:</b> tới 70%, hỗ trợ lãi suất 0% trên 65% giá trị căn trong 30 tháng.</li>
+        <li><b>Ghép đôi 2%</b> và <b>chính sách đặc biệt</b> theo loại căn (Studio 30tr · 1PN 40tr · 2PN/3PN 50tr).</li>
+        <li><b>Miễn phí phí quản lý 2 năm.</b></li>
+      </ul>
+      <div style="font-size:12.5px;color:var(--mute);margin-top:6px">Chính sách có thể thay đổi theo từng thời điểm, giá trị chính thức theo HĐMB. Tính giá chi tiết từng căn ở tab "Tính giá".</div></div>
+    <div class="panel sec ifo"><h2>Loại hình căn hộ đang bán</h2><div style="font-size:13px;color:var(--mute);margin-top:4px">Theo giỏ hàng hiện tại trong app (giá niêm yết gồm VAT).</div><div id="ltype"></div></div>
+    <div class="panel sec ifo"><h2>Tổ hợp Marina Bayfront District</h2>
+      <div class="chips2"><span>Marina Terrace</span><span>Soul Boutique Hotel</span><span>Sailing Beach Club</span><span>Retail Pods</span><span>24 shophouse phố đi bộ</span><span>Nhà hàng Hồng Hạnh</span><span>Cầu biểu tượng</span><span>Hồ bơi · Rooftop Garden</span></div></div>
     <div class="panel"><h2>Ảnh tổng quan dự án Aria Bay</h2><div style="font-size:13px;color:var(--mute);margin-top:4px">Phối cảnh, mặt bằng, tiện ích và nội thất. Bấm ảnh để xem lớn, bấm "Lưu ảnh" để tải về gửi khách.</div></div>
     <div class="panel sec"><h2>Phối cảnh – vị trí – tiện ích</h2></div>
     <div class="gal" id="gal"></div>
@@ -304,7 +337,7 @@ async function cmUnit(u){const L=(await cmLoad()).filter(x=>x[1]===cmKey(u.k));c
  el.innerHTML=`<h3 style="font-size:16px">Ảnh căn hộ mẫu ${cmKey(u.k)}</h3><div style="font-size:13px;color:var(--mute);margin-top:4px">Ảnh căn mẫu cùng loại, nội thất tham khảo.</div><div class="gal strip" style="margin-top:10px">${L.map(cmFig).join('')}</div>`}
 let galDone=false;
 const gfig=(src,c,n)=>`<figure><a class="im" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${c}" loading="lazy"></a><figcaption><span>${c}</span><span class="gacts"><button type="button" data-gs="${src}" data-gn="${n}" data-gm="save">Lưu ảnh</button><button type="button" class="z" data-gs="${src}" data-gn="${n}" data-gm="zalo">Gửi Zalo</button></span></figcaption></figure>`;
-async function gal(){if(galDone)return;galDone=true;const L=await (await fetch('../data/tongquan.json')).json();$('#gal').innerHTML=L.map(([f,c])=>gfig(`../img/tongquan/${f}.webp`,c,f)).join('');
+async function gal(){if(galDone)return;galDone=true;{const K=['Studio','1PN','1PN+1','2PN','3PN'];const AR=U.map(u=>u.a).filter(Boolean);$('#arng').textContent=Math.round(Math.min(...AR))+'–'+Math.round(Math.max(...AR))+' m²';$('#ltype').innerHTML='<table class="lt"><tr><th>Loại</th><th>Diện tích</th><th>Còn</th><th>Giá từ</th></tr>'+K.map(k=>{const a=U.filter(u=>u.k===k);if(!a.length)return'';const ar=a.map(u=>u.a).filter(Boolean);return`<tr><td><b>${k}</b></td><td>${Math.min(...ar)}–${Math.max(...ar)} m²</td><td>${a.length}</td><td><b>${F.ty(Math.min(...a.map(u=>u.p)))}</b></td></tr>`}).join('')+'</table>'}const L=await (await fetch('../data/tongquan.json')).json();$('#gal').innerHTML=L.map(([f,c])=>gfig(`../img/tongquan/${f}.webp`,c,f)).join('');
  $('#galNT').innerHTML=[['studio','Căn Studio'],['1pn','Căn 1 phòng ngủ'],['2pn','Căn 2 phòng ngủ'],...NTG].map(([f,c])=>gfig(`../img/noithat/${f}.webp`,c,f)).join('');
  for(const t of ['S','M'])$('#galMB'+t).innerHTML=Object.keys(GT).map(g=>gfig(`../img/mb/${t.toLowerCase()}-${g.toLowerCase()}.webp`,`Tầng ${GT[g]}`,`mat-bang-toa-${t}-tang-${GT[g]}`)).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-gs]');if(!b)return;const mode=b.dataset.gm,old=b.textContent;b.disabled=true;b.textContent='Đang tải…';
