@@ -182,6 +182,9 @@ header .me button{border-color:var(--line);color:var(--teal);background:#fff}
 .loan .lc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.loan .lc button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}.loan .lc button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .loan .ls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.loan .ls div{border-radius:12px;padding:10px;background:#f6f2ea}.loan .ls div.nh{background:#e8f0fb}
 .loan .ls span{display:block;font-size:12.5px;color:var(--mute)}.loan .ls b{display:block;font-size:16.5px;margin-top:2px}.loan .ls small{font-size:11.5px;color:var(--mute)}
+.proj{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fff;padding:3px;gap:2px;margin:6px 0}
+.proj a{border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--mute);text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
+.proj a[aria-current=true]{background:var(--teal);color:#fff}
 </style>
 </head>
 <body>
@@ -198,7 +201,7 @@ header .me button{border-color:var(--line);color:var(--teal);background:#fff}
 
 <header>
   <div class="wrap">
-    <div class="top"><h1>Aria Bay · Bảng hàng &amp; tính giá</h1><div class="me" id="me"></div></div>
+    <div class="top"><h1>Aria Bay · Bảng hàng &amp; tính giá</h1><div class="proj" role="group" aria-label="Chọn dự án"><a href="https://viethoangub9889-ux.github.io/primabay-halong/tinh-gia/?da=prima">Prima Bay</a><a aria-current="true">Aria Bay</a></div><div class="me" id="me"></div></div>
     <div class="kpis" id="kpis"></div>
     <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="hang">Bảng hàng</button><button role="tab" aria-selected="false" data-tab="gia">Tính giá</button><button role="tab" aria-selected="false" data-tab="tq">Tổng quan</button></div>
   </div>
