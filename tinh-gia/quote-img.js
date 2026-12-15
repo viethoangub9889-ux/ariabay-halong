@@ -11,23 +11,23 @@ async function render(u,p,rows,adv){
   const shown=rows;
   const yrs={};let tbg=0;for(const r of rows){if(!r.amt||r.ded)continue;if(r.date){const k=r.date.getFullYear();yrs[k]=(yrs[k]||0)+r.amt}else tbg+=r.amt}
   const yl=Object.keys(yrs).sort().map(k=>['Năm '+k,yrs[k]]);if(tbg)yl.push(['Khi bàn giao / cấp sổ',tbg,1]);
-  const H=360+350+(u.loc?440:0)+210+ (p.ck?1:0)*52+(p.rf?1:0)*52+7*52+40 + 90+shown.length*84+70 +(116+(yl.length+1)*56+62)+235;
+  const H=480+350+0+210+ (p.ck?1:0)*52+(p.rf?1:0)*52+7*52+40 + 90+shown.length*84+70 +(116+(yl.length+1)*56+62)+235;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   // header
-  x.fillStyle=C.deep;x.fillRect(0,0,W,330);
-  x.fillStyle=C.goldl;x.font=`600 26px ${FONT}`;x.fillText('ARIA BAY · BÁN ĐẢO 3 HALONG MARINA, BÃI CHÁY',P,74);
-  x.fillStyle='#fff';x.font=`500 64px ${SERIF}`;x.fillText('Báo giá căn '+u.c,P,152);
-  x.fillStyle='#e3d6de';x.font=`400 28px ${FONT}`;x.fillText(`${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m² thông thủy${u.v?' · View '+u.v:''}`,P,202);
-  x.fillStyle=C.goldl;x.font=`600 26px ${FONT}`;x.fillText(p.m.name.toUpperCase()+(p.rf?' + GHÉP ĐÔI 2%':''),P,262);
-  x.fillStyle='#fff';x.font=`700 46px ${FONT}`;x.fillText(F.vnd(p.total)+' đ',P,312);
+  x.fillStyle=C.deep;x.fillRect(0,0,W,450);const T=120;
+  x.fillStyle=C.goldl;x.font=`600 26px ${FONT}`;x.fillText('ARIA BAY · BÁN ĐẢO 3 HALONG MARINA, BÃI CHÁY',P,74+T);
+  x.fillStyle='#fff';x.font=`500 64px ${SERIF}`;x.fillText('Báo giá căn '+u.c,P,152+T);
+  x.fillStyle='#e3d6de';x.font=`400 28px ${FONT}`;x.fillText(`${u.k} · Tòa ${u.t} · Tầng ${u.f} · ${u.a} m² thông thủy${u.v?' · View '+u.v:''}`,P,202+T);
+  x.fillStyle=C.goldl;x.font=`600 26px ${FONT}`;x.fillText(p.m.name.toUpperCase()+(p.rf?' + GHÉP ĐÔI 2%':''),P,262+T);
+  x.fillStyle='#fff';x.font=`700 46px ${FONT}`;x.fillText(F.vnd(p.total)+' đ',P,312+T);
   const save=u.p+u.p/1.1*0.02-p.total;
-  if(save>0){x.textAlign='right';x.fillStyle='#f3d7e4';x.font=`600 26px ${FONT}`;x.fillText('Tiết kiệm ≈ '+F.tr(save),W-P,312);x.textAlign='left'}
-  let y=360;
-  {const NT={'Studio':'studio','1PN':'1pn','1PN+1':'1pn','2PN':'2pn'}[u.k];const im=await load(NT?`../img/noithat/${NT}.webp`:'../img/hero-skyvilla-pool.webp');if(im){const bh=NT?280:220,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*(NT?0.5:0.55),dw,dh);x.restore();
+  if(save>0){x.textAlign='right';x.fillStyle='#f3d7e4';x.font=`600 26px ${FONT}`;x.fillText('Tiết kiệm ≈ '+F.tr(save),W-P,312+T);x.textAlign='left'}
+  let y=480;
+  {const NT={'Studio':'studio','1PN':'1pn','1PN+1':'1pn','2PN':'2pn'}[u.k];const im=await load(NT?`../img/noithat/${NT}.webp`:'../img/hero-skyvilla-pool.webp');if(im){const bh=NT?250:220,s=Math.max(IW/im.width,bh/im.height),dw=im.width*s,dh=im.height*s;x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,P+(IW-dw)/2,y+(bh-dh)*(NT?0.5:0.55),dw,dh);x.restore();
    x.fillStyle=C.mute;x.font=`400 22px ${FONT}`;x.fillText(NT?`Phối cảnh nội thất mẫu căn ${u.k==='1PN+1'?'1PN':u.k} Aria Bay (ảnh minh họa của CĐT).`:'Phối cảnh dự án Aria Bay, Bán đảo 3 Halong Marina, Bãi Cháy, Hạ Long.',P,y+bh+30);y+=bh+50;}}
   // location image
-  if(u.loc){const im=await load('../img/chican/'+u.loc[2]+'.webp');if(im){
+  if(false&&u.loc){const im=await load('../img/chican/'+u.loc[2]+'.webp');if(im){
     const bh=400,iw=im.width,ih=im.height;const s=Math.max(IW/iw,bh/ih);const dw=iw*s,dh=ih*s;
     let ox=P+IW/2-u.loc[0]*dw, oy=y+bh/2-u.loc[1]*dh; ox=Math.min(P,Math.max(P+IW-dw,ox)); oy=Math.min(y,Math.max(y+bh-dh,oy));
     x.save();x.beginPath();x.roundRect(P,y,IW,bh,22);x.clip();x.drawImage(im,ox,oy,dw,dh);x.restore();
@@ -37,10 +37,10 @@ async function render(u,p,rows,adv){
     x.fillStyle=C.mute;x.font=`400 22px ${FONT}`;x.fillText('Chấm đỏ: vị trí tương đối của căn trên phối cảnh (minh họa).',P,y+bh+30);
     y+=bh+40;}}
   // price table
-  const row=(l,v,col,b)=>{x.font=`${b?700:400} 28px ${FONT}`;x.fillStyle=b?C.teal:C.ink;x.fillText(l,P+24,y);x.textAlign='right';x.fillStyle=col||(b?C.teal:C.ink);x.fillText(v,W-P-24,y);x.textAlign='left';y+=52};
+  const row=(l,v,col,b)=>{x.font=`${b?700:400} 28px ${FONT}`;x.fillStyle=b?C.teal:C.ink;x.fillText(l,P+24,y);x.textAlign='right';x.fillStyle=col||(b?C.teal:C.ink);x.fillText(v,W-P-24,y);x.textAlign='left';y+=46};
   const card=(h)=>{x.fillStyle='#fff';x.strokeStyle=C.line;x.lineWidth=2;x.beginPath();x.roundRect(P,y,IW,h,22);x.fill();x.stroke()};
-  const n1=6+(p.ck?1:0)+(p.rf?1:0);card(90+n1*52);
-  y+=58;x.fillStyle=C.ink;x.font=`700 32px ${FONT}`;x.fillText('Chi tiết giá',P+24,y);y+=56;
+  const n1=6+(p.ck?1:0)+(p.rf?1:0);card(84+n1*46);
+  y+=56;x.fillStyle=C.ink;x.font=`700 32px ${FONT}`;x.fillText('Chi tiết giá',P+24,y);y+=52;
   row('Giá niêm yết (gồm VAT)',F.vnd(p.list));
   row('Chính sách đặc biệt ('+u.k+')','− '+F.vnd(p.sp),'#8a5a73');if(p.rf)row('Chính sách ghép đôi 2%','− '+F.vnd(p.rf),'#8a5a73');
   if(p.ck)row(`Chiết khấu ${p.m.short.toLowerCase()} ${Math.round(p.m.ck*100)}%`,'− '+F.vnd(p.ck),'#8a5a73');
@@ -50,16 +50,16 @@ async function render(u,p,rows,adv){
   row('Tổng giá trị hợp đồng',F.vnd(p.total)+' đ',null,true);
   y+=12;
   // schedule
-  card(90+shown.length*84+40);
+  card(84+shown.length*74+34);
   y+=58;x.fillStyle=C.ink;x.font=`700 32px ${FONT}`;x.fillText('Lịch thanh toán',P+24,y);y+=30;
   for(const r of shown){
     x.strokeStyle=C.line;x.lineWidth=1.5;x.beginPath();x.moveTo(P+24,y+8);x.lineTo(W-P-24,y+8);x.stroke();
-    y+=44;x.fillStyle=r.ded?'#9aa7a4':C.ink;x.font=`700 28px ${FONT}`;x.fillText(r.n,P+24,y);
+    y+=40;x.fillStyle=r.ded?'#9aa7a4':C.ink;x.font=`700 28px ${FONT}`;x.fillText(r.n,P+24,y);
     x.font=`400 26px ${FONT}`;x.fillStyle=r.ded?'#9aa7a4':C.mute;x.fillText(r.date?F.date(r.date):'Theo thông báo',P+300,y);
     x.textAlign='right';x.font=`600 28px ${FONT}`;x.fillStyle=r.ded?'#9aa7a4':C.ink;x.fillText(r.ded?'Khấu trừ':F.vnd(r.amt),W-P-24,y);x.textAlign='left';
-    x.font=`400 21px ${FONT}`;x.fillStyle=C.mute;const note=(r.pct?r.pct+' · ':'')+r.note;x.fillText(wrap(x,note,IW-48)[0],P+24,y+30);y+=40;
+    x.font=`400 21px ${FONT}`;x.fillStyle=C.mute;const note=(r.pct?r.pct+' · ':'')+r.note;x.fillText(wrap(x,note,IW-48)[0],P+24,y+28);y+=34;
   }
-  y+=60;
+  y+=48;
   // totals per year
   card(116+(yl.length+1)*56+(tbg?22:0));
   y+=58;x.fillStyle=C.ink;x.font=`700 32px ${FONT}`;x.fillText('Tổng tiền thanh toán theo năm',P+24,y);
