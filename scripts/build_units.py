@@ -2,7 +2,7 @@
 Quy tắc (anh Hoàng): giỏ hàng là MỘT PHẦN quỹ căn -> giữ căn cũ, thêm căn mới, bỏ căn có tên Đại lý (đã bán).
 Giá đổi -> KHÔNG tự đổi, ghi vào 'pending' và in ra để hỏi anh Hoàng.
 Dùng: python3 scripts/build_units.py ghc.xlsx [YYYY-MM-DD]"""
-import json,sys,os,re,openpyxl
+import json,sys,os,re,openpyxl,datetime
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA=os.path.join(ROOT,'data','units.json')
 KIND={'STU':'Studio','STUDIO':'Studio','1PN':'1PN','1PN+1':'1PN+1','1PN+':'1PN+1','2PN':'2PN','3PN':'3PN'}
@@ -40,7 +40,7 @@ def main(path,stamp=None):
     db=json.load(open(DATA,encoding='utf8')) if os.path.exists(DATA) else {'units':[],'soldLog':[]}
     units={u['c']:u for u in db['units']}
     wb=openpyxl.load_workbook(path,data_only=True)
-    sold=[];added=[];pchg=[]
+    sold=[];added=[];pchg=[];dl={};gio={}
     for name in ('GHC TÒA M','GHC TÒA S'):
         ws=wb[name]
         for r in ws.iter_rows(min_row=2,values_only=True):
@@ -48,6 +48,7 @@ def main(path,stamp=None):
             c=str(r[1]).strip().upper()
             if not re.match(r'^[MS]-\w+-\w+$',c): continue
             if len(r)>6 and r[6] not in (None,'') and str(r[6]).strip():
+                dl[c]=str(r[6]).strip();gio[c]='Giỏ hàng chung (GHC)'
                 if c in units: sold.append(c); del units[c]
                 elif c not in db.get('soldLog',[]): sold.append(c)
                 continue
@@ -66,6 +67,7 @@ def main(path,stamp=None):
             c=str(r[0]).strip().upper()
             if not re.match(r'^[MS]-\w+-\w+$',c): continue
             if len(r)>5 and r[5] not in (None,'') and str(r[5]).strip():
+                dl[c]=str(r[5]).strip();gio[c]='Giỏ đặc biệt'
                 if c in units: sold.append(c); del units[c]
                 continue
             p=num(r[4]); a=num(r[2])
@@ -76,12 +78,22 @@ def main(path,stamp=None):
                 if units[c]['p']!=p: pchg.append((c,units[c]['p'],p))
             else:
                 units[c]={'c':c,'t':c[0],'f':c.split('-')[1],'k':k,'a':round(a,2) if a else None,'p':p,'v':view_of(c),'g':1}
-                added.append(c)
+                added.append(c);gio[c]='Giỏ đặc biệt'
     for u in units.values():
         if not u.get('v'): u['v']=view_of(u['c'])
         if not u.get('loc'):
             l=loc_of(u['c'],u['v'])
             if l: u['loc']=l
+    # Tin cho thông báo điện thoại (anh Hoàng 16/12/2026): đại lý nào bán, ở giỏ nào; căn mới thêm (nl=1: thiếu chỉ căn)
+    today=stamp or datetime.date.today().isoformat()
+    thieu=[(c,'chưa có view/vị trí trên mặt bằng cho căn này' ) for c,u in units.items() if not u.get('loc')]
+    nl={c for c,_ in thieu}
+    ev=[{'k':'ban','c':c,'dl':dl.get(c,''),'g':gio.get(c,'Giỏ hàng chung (GHC)'),'d':today} for c in dict.fromkeys(sold)]
+    ev+=[dict({'k':'them','c':c,'g':gio.get(c,'Giỏ hàng chung (GHC)'),'d':today},**({'nl':1} if c in nl else {})) for c in added]
+    db['ev']=(db.get('ev',[])+ev)[-80:]
+    db['dl']=dict(sorted({**db.get('dl',{}),**dl}.items()))
+    db['thieu']=[{'c':c,'ly_do':w} for c,w in thieu]
+    print('Thiếu dữ liệu chỉ căn:',[c for c,_ in thieu])
     db['soldLog']=sorted(set(db.get('soldLog',[])+sold))
     db['units']=sorted(units.values(),key=lambda u:u['c'])
     if stamp and stamp>db.get('updated',''): db['updated']=stamp  # không lùi ngày cập nhật
