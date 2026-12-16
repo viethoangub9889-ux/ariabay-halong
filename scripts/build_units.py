@@ -84,7 +84,7 @@ def main(path,stamp=None):
             if l: u['loc']=l
     db['soldLog']=sorted(set(db.get('soldLog',[])+sold))
     db['units']=sorted(units.values(),key=lambda u:u['c'])
-    if stamp: db['updated']=stamp
+    if stamp and stamp>db.get('updated',''): db['updated']=stamp  # không lùi ngày cập nhật
     db['pending']=[{'c':c,'old':o,'new':n} for c,o,n in pchg]
     json.dump(db,open(DATA,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
     print(f'ARIA: còn {len(units)} căn. Bán mới: {len(sold)} {sold}. Thêm mới: {len(added)} {added}. Giá thay đổi (chưa áp, cần anh Hoàng duyệt): {len(pchg)} {pchg}')
